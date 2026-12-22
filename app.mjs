@@ -1,3 +1,4 @@
+import { analyze } from './display.mjs'
 const $ = (s) => document.querySelector(s)
 const controls = $('#controls'),
   plot = $('#plot'),
@@ -97,6 +98,7 @@ let trials = [],
 controls.innerHTML =
   '<label>Session length<select id="pairs"><option value="8">16 trials</option><option value="16">32 trials</option><option value="24">48 trials</option></select></label><button id="start">Start experiment</button>'
 function results(data, demo) {
+  analyze([data, demo])
   rows = report(data)
   const s = summary(data)
   $('#kicker').textContent = demo
