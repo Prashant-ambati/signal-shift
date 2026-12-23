@@ -101,9 +101,25 @@ function results(data, demo) {
   analyze([data, demo])
   rows = report(data)
   const s = summary(data)
+  $('#sweep').textContent =
+    (demo ? 'Simulated' : 'Recorded') +
+    ' trials · ' +
+    s.groups
+      .map((g) => {
+        const a = data
+          .filter((r) => r.layout === g.layout && r.answer !== -1)
+          .map((r) => r.ms)
+          .sort((a, b) => a - b)
+        return (
+          g.layout +
+          ' 90th percentile response time with errors included and timeouts excluded · ' +
+          (a.length ? a[Math.ceil(a.length * 0.9) - 1] + ' ms' : 'unavailable')
+        )
+      })
+      .join(' / ')
   $('#kicker').textContent = demo
     ? 'EXAMPLE ONLY / SIMULATED RESPONSES'
-    : 'YOUR SESSION / STORED IN THIS TAB ONLY'
+    : 'YOUR SESSION / UNSAVED UNTIL YOU SAVE A SNAPSHOT'
   metrics([
     ['Plain − cued median', s.median === null ? '—' : s.median + ' ms'],
     ['Correct pairs', s.diffs.length],
